@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biznes UZ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172b42}
+header{background:#10375b;color:white;padding:30px 20px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:28px}
+header p{line-height:1.5;color:#dce8f4}
+main{padding:20px;max-width:700px;margin:auto}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;padding:20px 12px;border-radius:14px;border:1px solid #e1e8ef;text-align:center;cursor:pointer}
+.item span{font-size:27px}
+.item h3{font-size:14px;margin-bottom:5px}
+.item p{font-size:12px;color:#65768a}
+.panel{background:white;padding:18px;border-radius:14px;margin-top:20px}
+button{background:#10375b;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>BIZNES UZ 🇺🇿</h1>
+<p>Mahalla fuqarolari uchun biznes va moliyaviy imkoniyatlar platformasi.</p>
+<p>G‘oyangizni biznesga aylantiring!</p>
+</header>
+<main>
+<h2>Asosiy xizmatlar</h2>
+<div class="grid">
+<div class="item" onclick="openPage('credits')">
+<span>💳</span><h3>Kreditlar</h3>
+<p>Imtiyozli kredit dasturlari</p>
+</div>
+<div class="item" onclick="openPage('calculator')">
+<span>🧮</span><h3>Kredit kalkulyatori</h3>
+<p>Oylik to‘lovni hisoblash</p>
+</div>
+<div class="item" onclick="openPage('jobs')">
+<span>💼</span><h3>Ish vakansiyalari</h3>
+<p>Bo‘sh ish o‘rinlari</p>
+</div>
+<div class="item" onclick="openPage('business')">
+<span>🏢</span><h3>Biznes g‘oyalar</h3>
+<p>Yangi biznes imkoniyatlari</p>
+</div>
+<div class="item" onclick="openPage('documents')">
+<span>📑</span><h3>Hujjatlar</h3>
+<p>Kerakli hujjatlar</p>
+</div>
+<div class="item" onclick="openPage('help')">
+<span>🤝</span><h3>Maslahat</h3>
+<p>Biznes bo‘yicha yordam</p>
+</div>
+</div>
+<div class="panel" id="content">
+<h2>Biznes UZ platformasiga xush kelibsiz!</h2>
+<p>Mahallangizdagi biznes imkoniyatlari, kreditlar va ish o‘rinlari haqida ma’lumot oling.</p>
+</div>
+</main>
+<footer>Biznes UZ © 2026<br>Mustaqil axborot platformasi</footer>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function openPage(page){
+const content=document.getElementById('content');
+const pages={
+credits:'<h2>💳 Kredit dasturlari</h2><p>Imtiyozli kreditlar va tadbirkorlik dasturlari haqidagi tekshirilgan ma’lumotlar shu yerda joylashtiriladi.</p>',
+jobs:'<h2>💼 Ish vakansiyalari</h2><p>Hududlar bo‘yicha bo‘sh ish o‘rinlari va ish beruvchilar ma’lumotlari.</p>',
+business:'<h2>🏢 Biznes g‘oyalar</h2><p>Mahalla sharoitida boshlash mumkin bo‘lgan biznes yo‘nalishlari.</p>',
+documents:'<h2>📑 Kerakli hujjatlar</h2><p>Kredit va tadbirkorlik uchun zarur hujjatlar ro‘yxati.</p>',
+help:'<h2>🤝 Maslahat markazi</h2><p>Biznes boshlash va rivojlantirish bo‘yicha foydali maslahatlar.</p>',
+calculator:'<h2>🧮 Kredit kalkulyatori</h2><p>Kredit summasi (so‘m):</p><input id="amount" type="number" placeholder="50000000"><p>Yillik foiz (%):</p><input id="rate" type="number" placeholder="24"><p>Muddat (oy):</p><input id="months" type="number" placeholder="36"><br><br><button onclick="calculate()">Hisoblash</button><p id="result"></p>'
+};
+content.innerHTML=pages[page]+'<br><button onclick="location.reload()">Bosh sahifa</button>';
+}
+function calculate(){
+let p=Number(document.getElementById('amount').value);
+let r=Number(document.getElementById('rate').value)/1200;
+let n=Number(document.getElementById('months').value);
+if(!p||!n||r<0){alert('Ma’lumotlarni to‘g‘ri kiriting');return;}
+let m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));
+document.getElementById('result').innerText='Oylik taxminiy to‘lov: '+Math.round(m).toLocaleString('uz-UZ')+' so‘m';
+}
+</script>
+</body>
+</html>
